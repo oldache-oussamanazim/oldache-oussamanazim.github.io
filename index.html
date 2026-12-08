@@ -611,9 +611,9 @@ section{padding:60px 0}
           <button type="button" class="cert-btn is-pending" data-cert="esri-mooc">
             <span class="cert-top">
               <b>The Power of Where: Communicating with Maps - MOOC</b>
-              <span class="cert-badge"><i class="fa-solid fa-hourglass-half" aria-hidden="true"></i> In progress</span>
+              <span class="cert-badge"><i class="fa-solid fa-hourglass-half" aria-hidden="true"></i> Completed</span>
             </span>
-            <small>In progress</small>
+            <small>Completed</small>
           </button>
         </div>
       </div>
@@ -696,7 +696,7 @@ section{padding:60px 0}
     },
     "esri-mooc": {
       title: "The Power of Where: Communicating with Maps - MOOC",
-      meta: "Esri Training · Currently in progress",
+      meta: "Esri Training · Completed 08 Dec 2026",
       file: "certs/The_Powe_of_Where_ Communicating_with Maps_Certificate_12082026_page-0001.jpg",
       status: "completed"
     }
@@ -714,11 +714,11 @@ section{padding:60px 0}
   function renderCertificatePreview(cert) {
     if (cert.status === "in-progress") {
       modalExternal.style.display = "none";
-      modalNote.textContent = "Certification currently in progress — certificate will be uploaded upon completion.";
+      modalNote.textContent = "Certification currently Completed — certificate will be uploaded upon completion.";
       modalBody.innerHTML = `
         <div class="cert-fallback">
           <i class="fa-solid fa-hourglass-half" aria-hidden="true"></i>
-          <h4>Course In Progress</h4>
+          <h4>Course Completed</h4>
           <p>Currently completing <strong>${cert.title}</strong>. Once finished, i will add the <certificate>
         </div>
       `;
