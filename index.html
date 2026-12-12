@@ -662,6 +662,7 @@ section{padding:60px 0}
 <footer>© 2026 Oldache Oussama Nazim · Marine Geosciences & Coastal Engineering</footer>
 
 <script>
+  // Update these file paths to match your actual certificate PDFs or images inside certs/
   const CERTIFICATES = {
     "cisco-hardware-basics": {
       title: "Computer Hardware Basics — Cisco Networking Academy",
@@ -710,41 +711,7 @@ section{padding:60px 0}
   const modalClose = document.getElementById("cert-modal-close");
   let lastFocusedBtn = null;
 
-  function escapeHtml(str) {
-    return String(str)
-      .replace(/&/g, "&")
-      .replace(/</g, "<")
-      .replace(/>/g, ">")
-      .replace(/"/g, """)
-      .replace(/'/g, "'");
-  }
-
-  function buildMissingFileNode(filePath) {
-    const div = document.createElement("div");
-    div.className = "cert-fallback";
-    const icon = document.createElement("i");
-    icon.className = "fa-solid fa-file-circle-question";
-    icon.setAttribute("aria-hidden", "true");
-
-    const heading = document.createElement("h4");
-    heading.textContent = "Certificate File Not Found Yet";
-
-    const desc = document.createElement("p");
-    desc.append("Upload your certificate to ");
-    const code1 = document.createElement("code");
-    code1.textContent = filePath;
-    desc.append(code1, " (or update the path in ");
-    const code2 = document.createElement("code");
-    code2.textContent = "CERTIFICATES";
-    desc.append(code2, " inside the script) so visitors can view it here.");
-
-    div.append(icon, heading, desc);
-    return div;
-  }
-
   function renderCertificatePreview(cert) {
-    const safeTitle = escapeHtml(cert.title);
-
     if (cert.status === "in-progress") {
       modalExternal.style.display = "none";
       modalNote.textContent = "Certification currently Completed — certificate will be uploaded upon completion.";
@@ -752,50 +719,42 @@ section{padding:60px 0}
         <div class="cert-fallback">
           <i class="fa-solid fa-hourglass-half" aria-hidden="true"></i>
           <h4>Course Completed</h4>
-          <p>Currently completing <strong>${safeTitle}</strong>. Once finished, the certificate will be added here.</p>
+          <p>Currently completing <strong>${cert.title}</strong>. Once finished, i will add the <certificate>
         </div>
       `;
       return;
     }
 
-    const encodedPath = encodeURI(cert.file);
     const ext = cert.file.split(".").pop().toLowerCase();
     const isImage = ["png", "jpg", "jpeg", "webp", "gif"].includes(ext);
 
-    modalExternal.href = encodedPath;
+    modalExternal.href = cert.file;
     modalExternal.style.display = "inline-flex";
     modalNote.textContent = `Source: ${cert.file}`;
-    modalBody.innerHTML = "";
 
     if (isImage) {
-      const img = document.createElement("img");
-      img.className = "cert-img";
-      img.src = encodedPath;
-      img.alt = cert.title;
-      img.addEventListener("error", () => {
-        img.replaceWith(buildMissingFileNode(cert.file));
-      }, { once: true });
-      modalBody.appendChild(img);
+      modalBody.innerHTML = `
+        <img class="cert-img" src="${cert.file}" alt="${cert.title}" onerror="this.replaceWith(buildMissingFileNode('${cert.file}'))" />
+      `;
     } else {
-      const frame = document.createElement("iframe");
-      frame.className = "cert-frame";
-      frame.src = `${encodedPath}#view=FitH`;
-      frame.title = cert.title;
-      frame.addEventListener("error", () => {
-        frame.replaceWith(buildMissingFileNode(cert.file));
-      }, { once: true });
-
-      const tip = document.createElement("div");
-      tip.className = "cert-fallback";
-      tip.style.marginTop = "14px";
-      const tipP = document.createElement("p");
-      const tipCode = document.createElement("code");
-      tipCode.textContent = cert.file;
-      tipP.append("If the embedded PDF does not display in your browser, use the link below or add your file at ", tipCode, ".");
-      tip.appendChild(tipP);
-
-      modalBody.append(frame, tip);
+      modalBody.innerHTML = `
+        <iframe class="cert-frame" src="${cert.file}#view=FitH" title="${cert.title}"></iframe>
+        <div class="cert-fallback" style="margin-top:14px">
+          <p>If the embedded PDF does not display in your browser, use the link below or add your file at <code>${cert.file}</code>.</p>
+        </div>
+      `;
     }
+  }
+
+  function buildMissingFileNode(filePath) {
+    const div = document.createElement("div");
+    div.className = "cert-fallback";
+    div.innerHTML = `
+      <i class="fa-solid fa-file-circle-question" aria-hidden="true"></i>
+      <h4>Certificate File Not Found Yet</h4>
+      <p>Upload your certificate to <code>${filePath}</code> (or update the path in <code>CERTIFICATES</code> inside the script) so visitors can view it here.</p>
+    `;
+    return div;
   }
 
   function openCertModal(certKey, triggerEl) {
@@ -838,20 +797,20 @@ section{padding:60px 0}
   });
 
   // Initialize map to show the whole region from Algiers down to Bou Saâda without overlap
-  const map = L.map("real-satellite-map", {
+  const map = L.map('real-satellite-map', {
     center: [36.10, 3.65],
     zoom: 7.6,
     scrollWheelZoom: false
   });
 
   // Load real Esri World Imagery (Satellite)
-  L.tileLayer("https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}", {
-    attribution: "Tiles © Esri — Source: Esri, Maxar, Earthstar Geographics",
+  L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}', {
+    attribution: 'Tiles © Esri — Source: Esri, Maxar, Earthstar Geographics',
     maxZoom: 18
   }).addTo(map);
 
   // Add subtle coastline/boundary labels overlay
-  L.tileLayer("https://server.arcgisonline.com/ArcGIS/rest/services/Reference/World_Boundaries_and_Places/MapServer/tile/{z}/{y}/{x}", {
+  L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/Reference/World_Boundaries_and_Places/MapServer/tile/{z}/{y}/{x}', {
     opacity: 0.65
   }).addTo(map);
 
@@ -864,27 +823,26 @@ section{padding:60px 0}
     { name: "Bou Saâda (Inland Field)", coords: [35.215, 4.180], target: "#background", dir: "label-right" }
   ];
 
-  sites.forEach((site) => {
+  sites.forEach(site => {
     const icon = L.divIcon({
-      className: "",
-      html: `<div class="custom-gis-pin ${escapeHtml(site.dir)}">
+      className: '',
+      html: `<div class="custom-gis-pin ${site.dir}">
                <span class="pin-dot"></span>
-               <span class="pin-label">${escapeHtml(site.name)}</span>
+               <span class="pin-label">${site.name}</span>
              </div>`,
       iconSize: [20, 20],
       iconAnchor: [10, 10]
     });
 
-    const marker = L.marker(site.coords, { icon }).addTo(map);
-    marker.on("click", () => {
+    const marker = L.marker(site.coords, { icon: icon }).addTo(map);
+    marker.on('click', () => {
       const section = document.querySelector(site.target);
-      if (section) section.scrollIntoView({ behavior: "smooth" });
+      if (section) section.scrollIntoView({ behavior: 'smooth' });
     });
   });
 
   // Add metric scale bar
-  L.control.scale({ imperial: false, position: "bottomleft" }).addTo(map);
+  L.control.scale({ imperial: false, position: 'bottomleft' }).addTo(map);
 </script>
 </body>
 </html>
-```[cite: 3]
