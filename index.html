@@ -115,7 +115,16 @@ nav ul a{text-decoration:none;font-size:14px;font-weight:500;color:var(--text)}
 nav ul a:hover{color:var(--sea)}
 
 /* hero */
-.hero{position:relative;overflow:hidden;background:linear-gradient(160deg,#071a2b 0%,var(--ink) 45%,var(--deep) 100%);color:#fff;padding:96px 0 110px}
+.hero {
+  position: relative;
+  overflow: hidden;
+  /* This adds a dark tint over your image so white text stays readable */
+  background: linear-gradient(rgba(7, 26, 43, 0.75), rgba(7, 26, 43, 0.85)), 
+              url('hero-bg.jpg') center center / cover no-repeat;
+  color: #fff;
+  padding: 96px 0 110px;
+}
+  
 .hero .bg{position:absolute;right:-6%;top:50%;width:78%;max-width:980px;transform:translateY(-50%);pointer-events:none}
 .hero .bg path{stroke-dasharray:1;stroke-dashoffset:1;animation:draw 2.8s ease-out forwards}
 .hero .bg path:nth-child(2){animation-delay:.25s}.hero .bg path:nth-child(3){animation-delay:.5s}.hero .bg path:nth-child(4){animation-delay:.75s}.hero .bg path:nth-child(5){animation-delay:1s}
@@ -404,7 +413,6 @@ section{padding:60px 0}
 </nav>
 
 <header class="hero" id="top">
-  <svg class="bg pal-hero" viewBox="0 0 400 300" aria-hidden="true"><use href="#contours"/></svg>
   <div class="wrap">
     <p class="kicker">Algiers, Algeria · Marine Geoscientist & Coastal Engineer</p>
     <h1>Oldache Oussama Nazim</h1>
